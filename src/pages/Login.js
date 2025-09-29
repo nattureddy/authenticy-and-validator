@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 
 // --- Mock Components (Self-Contained Fix) ---
 
-// Mock Navbar: Uses the dark theme and orange accent
 const Navbar = ({ isLoggedIn }) => (
   <nav className="w-full z-50 bg-gray-900 shadow-xl border-b border-orange-500/30">
     <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
@@ -22,7 +21,6 @@ const Navbar = ({ isLoggedIn }) => (
   </nav>
 );
 
-// Mock Footer: Uses the dark theme
 const Footer = () => (
   <footer className="bg-gray-900 py-6 border-t border-gray-800 text-center">
     <div className="max-w-7xl mx-auto px-8">
@@ -33,9 +31,6 @@ const Footer = () => (
   </footer>
 );
 
-// --- Helper Components for Clean Code ---
-
-// Component for displaying form error messages (replacing alert)
 const ErrorMessage = ({ message }) => (
   <div className="bg-red-900/50 border border-red-700 text-red-300 p-4 rounded-xl mb-6 shadow-inner transition-opacity duration-500">
     <i className="fas fa-exclamation-triangle mr-3"></i>
@@ -43,10 +38,8 @@ const ErrorMessage = ({ message }) => (
   </div>
 );
 
-// Component for the Role Selection button
 const RoleButton = ({ role, currentRole, setRole, label, iconClass }) => {
   const isSelected = currentRole === role;
-  
   return (
     <button
       type="button"
@@ -68,26 +61,23 @@ const RoleButton = ({ role, currentRole, setRole, label, iconClass }) => {
 };
 
 // --- Main Login Component ---
-
 const Login = ({ onLogin }) => {
   const navigate = useNavigate();
   const [form, setForm] = useState({ username: "", password: "" });
   const [role, setRole] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Handler for form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    setErrorMessage(""); // Clear previous errors
+    setErrorMessage("");
 
     if (!form.username || !form.password || !role) {
       setErrorMessage("Please fill out the Username and Password, and select your Role!");
       return;
     }
 
-    // Core functionality: call onLogin and navigate based on the selected role
     onLogin(role);
-    
+
     switch (role) {
       case "student":
         navigate("/student");
@@ -105,14 +95,10 @@ const Login = ({ onLogin }) => {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-950 text-gray-200 font-sans">
-      {/* The Navbar component is now defined above */}
       <Navbar isLoggedIn={false} />
 
-      {/* Main Login Section */}
       <section className="flex-1 flex items-center justify-center py-16 px-6">
         <div className="max-w-6xl w-full flex flex-col md:flex-row items-stretch justify-center gap-16">
-          
-          {/* Decorative Side Panel / Illustration */}
           <div className="hidden md:flex flex-1 max-w-sm flex-col justify-center bg-gray-900 rounded-3xl p-8 border border-gray-800 shadow-xl self-stretch">
             <h2 className="text-3xl font-extrabold text-white mb-4">
               <span className="text-orange-400">CIPHER</span> Authentication
@@ -120,16 +106,13 @@ const Login = ({ onLogin }) => {
             <p className="text-gray-400 mb-6">
               Access your role-specific dashboard for seamless academic credential verification powered by AI and Blockchain technology.
             </p>
-            {/* Large themed icon */}
             <i className="fas fa-lock text-9xl text-orange-800/50 my-8 self-center"></i>
             <p className="text-gray-500 text-sm italic">
               Note: This is a mock login for demonstration purposes only.
             </p>
           </div>
 
-          {/* Login Form Card */}
           <div className="bg-gray-900 rounded-3xl shadow-2xl p-8 md:p-12 max-w-md w-full border border-gray-800 transition transform hover:shadow-orange-500/10">
-            
             <h1 className="text-4xl font-extrabold text-white mb-8 text-center">
               Secure Login
             </h1>
@@ -137,8 +120,6 @@ const Login = ({ onLogin }) => {
             {errorMessage && <ErrorMessage message={errorMessage} />}
 
             <form className="flex flex-col gap-6" onSubmit={handleSubmit} autoComplete="off">
-              
-              {/* Username Input */}
               <div>
                 <label htmlFor="username" className="block text-sm font-medium text-gray-400 mb-2">Username (e.g., john.doe)</label>
                 <input
@@ -151,7 +132,6 @@ const Login = ({ onLogin }) => {
                 />
               </div>
 
-              {/* Password Input */}
               <div>
                 <label htmlFor="password" className="block text-sm font-medium text-gray-400 mb-2">Password (Mock login: any password)</label>
                 <input
@@ -164,35 +144,15 @@ const Login = ({ onLogin }) => {
                 />
               </div>
 
-              {/* Role Selection */}
               <div className="mt-4">
                 <label className="block text-lg font-bold text-white mb-3">Select Your Role:</label>
                 <div className="flex gap-3 flex-wrap justify-between">
-                  <RoleButton 
-                    role="student" 
-                    currentRole={role} 
-                    setRole={setRole} 
-                    label="Student" 
-                    iconClass="fas fa-graduation-cap" 
-                  />
-                  <RoleButton 
-                    role="employer" 
-                    currentRole={role} 
-                    setRole={setRole} 
-                    label="Employer" 
-                    iconClass="fas fa-building" 
-                  />
-                  <RoleButton 
-                    role="admin" 
-                    currentRole={role} 
-                    setRole={setRole} 
-                    label="Admin" 
-                    iconClass="fas fa-university" 
-                  />
+                  <RoleButton role="student" currentRole={role} setRole={setRole} label="Student" iconClass="fas fa-graduation-cap" />
+                  <RoleButton role="employer" currentRole={role} setRole={setRole} label="Employer" iconClass="fas fa-building" />
+                  <RoleButton role="admin" currentRole={role} setRole={setRole} label="Admin" iconClass="fas fa-university" />
                 </div>
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 className="bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-gray-900 font-bold py-3 rounded-full shadow-xl transition transform hover:scale-[1.01] mt-6 text-lg tracking-wide"
@@ -201,14 +161,27 @@ const Login = ({ onLogin }) => {
               </button>
             </form>
 
-            <div className="mt-8 text-center text-gray-500 text-sm">
-              <a href="#" className="hover:text-orange-400 transition-colors">Forgot Password?</a> | <a href="#" className="hover:text-orange-400 transition-colors">Register for an Account</a>
+            {/* Fixed: use buttons styled as links instead of empty href */}
+            <div className="mt-8 text-center text-gray-500 text-sm flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => alert("Forgot Password clicked (mock)") }
+                className="hover:text-orange-400 transition-colors underline"
+              >
+                Forgot Password?
+              </button>
+              <button
+                type="button"
+                onClick={() => alert("Register clicked (mock)") }
+                className="hover:text-orange-400 transition-colors underline"
+              >
+                Register for an Account
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Footer component is now defined above */}
       <Footer />
     </div>
   );
